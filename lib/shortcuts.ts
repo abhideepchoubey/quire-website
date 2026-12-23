@@ -14,7 +14,7 @@ export const SHORTCUTS: { title: string; keys: [name: string, keys: string][] }[
   },
   {
     title: "Document",
-    keys: [["Find any tool", "mod+k"], ["Open", "mod+o"], ["Save", "mod+s"], ["Print", "mod+p"], ["Undo", "mod+z"], ["Redo", "mod+shift+z"], ["Combine files", "mod+shift+m"], ["Export", "mod+shift+e"], ["Keyboard shortcuts", "f1"]],
+    keys: [["Find any tool", "mod+k"], ["Open", "mod+o"], ["Save", "mod+s"], ["Print", "mod+p"], ["Present full screen", "f11"], ["Undo", "mod+z"], ["Redo", "mod+shift+z"], ["Combine files", "mod+shift+m"], ["Export", "mod+shift+e"], ["Keyboard shortcuts", "f1"]],
   },
 ];
 

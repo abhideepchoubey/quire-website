@@ -15,8 +15,8 @@ const questions: [question: string, answer: ReactNode][] = [
     "An ID you make in Quire proves the file hasn’t changed, but other readers show the signer as unverified until they trust it. For automatic trust, bring in an ID from a certificate authority.",
   ],
   [
-    "Does it replace Adobe Acrobat?",
-    "For everyday work, often. It doesn’t compare two documents, reply to comments or keep files in a cloud, and Word export keeps the text rather than the layout.",
+    "What can’t it do?",
+    "It doesn’t compare two documents, reply to comments or keep files in a cloud, and Word export keeps the text rather than the layout.",
   ],
   ["I forgot the password of a PDF. Can Quire open it?", "No. Quire removes a password only when you know it."],
   [

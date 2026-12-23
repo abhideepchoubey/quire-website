@@ -46,7 +46,7 @@ export function Tour() {
       <div id={panelId("tour")} role="tabpanel" aria-labelledby={tabId("tour", stop)}>
         <p className="mb-6 min-h-[8em] max-w-[41em] text-[19px] min-[420px]:min-h-[6.3em] sm:min-h-[3.3em]">{STOPS[stop].text}</p>
         <Image
-          src={`/img/desk/${stop}.webp`}
+          src={`/img/app/${stop}.webp`}
           alt={STOPS[stop].alt}
           width={2000}
           height={1250}
