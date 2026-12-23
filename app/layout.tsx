@@ -1,3 +1,4 @@
+import { Analytics } from "@vercel/analytics/next";
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
@@ -24,7 +25,10 @@ export const viewport: Viewport = { themeColor: "#0c3b2e" };
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" className={`${hanken.variable} ${caveat.variable}`}>
-      <body className="overflow-x-clip bg-white font-sans text-base/relaxed text-ink antialiased sm:text-[17px]">{children}</body>
+      <body className="overflow-x-clip bg-white font-sans text-base/relaxed text-ink antialiased sm:text-[17px]">
+        {children}
+        <Analytics />
+      </body>
     </html>
   );
 }
