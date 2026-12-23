@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { links } from "@/lib/links";
+import { OS_NAMES } from "@/lib/os-names";
 import { Demo } from "./demo";
 import { DownloadButton } from "./download-button";
 
@@ -36,6 +37,15 @@ export function Hero() {
             Take the tour
           </a>
         </div>
+        <ul aria-label="Get the app" className="mt-5 flex flex-wrap justify-center gap-x-2 text-base text-mist">
+          {Object.entries(OS_NAMES).map(([os, name]) => (
+            <li key={os}>
+              <a href={`#${os}`} className="inline-block px-2.5 py-2 underline underline-offset-4 hover:text-white">
+                {name} app
+              </a>
+            </li>
+          ))}
+        </ul>
       </div>
       <Demo />
     </header>

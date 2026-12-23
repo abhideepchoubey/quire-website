@@ -5,13 +5,7 @@ import { OS_NAMES, type OS } from "./os-names";
 
 export { OS_NAMES, type OS };
 
-function detect(): OS | null {
-  const ua = navigator.userAgent;
-  if (/Android|iPhone|iPad/.test(ua)) return null;
-  if (/Mac/.test(ua)) return "mac";
-  if (/Win/.test(ua)) return "windows";
-  return /Linux|X11|CrOS/.test(ua) ? "linux" : null;
-}
+const detect = () => (document.documentElement.dataset.os as OS | undefined) ?? null;
 
 const never = () => () => {};
 

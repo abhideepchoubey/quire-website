@@ -47,14 +47,22 @@ const PANELS: Record<OS, ReactNode> = {
   ),
   linux: (
     <>
-      <p>One line in a terminal. It needs no root, and adds Quire to your applications menu.</p>
+      <div className="flex flex-wrap gap-3">
+        <ButtonLink href={links.deb}>Ubuntu, Debian, Mint</ButtonLink>
+        <ButtonLink href={links.rpm}>Fedora</ButtonLink>
+      </div>
+      <Steps>
+        <li>Open the file. Your software app shows Quire.</li>
+        <li>
+          Choose <b>Install</b> and enter your password.
+        </li>
+        <li>Quire is in your applications menu from then on.</li>
+      </Steps>
+      <H>Or in a terminal, on any Linux</H>
       <Command>{commands.shell}</Command>
-      <H>Or download it</H>
-      <ButtonLink href={links.linux}>Download for Linux</ButtonLink>
-      <a href={links.linuxArm} className="underline underline-offset-3">
-        For ARM computers
-      </a>
-      <Note>Ubuntu, Debian, Fedora, Arch and most others. Without WebKitGTK, Quire opens in a browser window.</Note>
+      <Note>
+        For ARM computers, take the <a href={links.debArm}>.deb</a> or the <a href={links.rpmArm}>.rpm</a>. The terminal command needs no password; without WebKitGTK, Quire then opens in a browser window.
+      </Note>
     </>
   ),
 };

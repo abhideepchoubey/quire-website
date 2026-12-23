@@ -22,7 +22,7 @@ const questions: [question: string, answer: ReactNode][] = [
   [
     "How do I remove Quire?",
     <>
-      On Windows, from Settings, under Installed apps. On a Mac, move it to the Bin. If you used the one-line install on Mac or Linux, run it again with{" "}
+      On Windows, from Settings, under Installed apps. On a Mac, move it to the Bin. On Linux, from your software app. If you used the one-line install on Mac or Linux, run it again with{" "}
       <code className="font-mono text-[15px]">-s -- --uninstall</code> after <code className="font-mono text-[15px]">sh</code>.
     </>,
   ],
