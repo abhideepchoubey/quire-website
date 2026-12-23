@@ -1,0 +1,1 @@
+Quire, a PDF editor, with a highlighted paragraph, a pen circle and an Approved stamp
