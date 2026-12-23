@@ -1,6 +1,8 @@
 # Quire website
 
-The website for Quire, a PDF editor for Mac, Windows and Linux. Built with Next.js, TypeScript and Tailwind CSS, and hosted on Vercel.
+The website for Quire, a PDF editor for Mac, Windows and Linux: https://quire.abhideep.shop
+
+Built with Next.js, TypeScript and Tailwind CSS, and hosted on Vercel.
 
 ## Work on it
 
