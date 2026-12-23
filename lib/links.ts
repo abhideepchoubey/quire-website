@@ -7,10 +7,8 @@ export const links = {
   mac: `${LATEST}/Quire.dmg`,
   windows: `${LATEST}/Quire-Setup.exe`,
   windowsZip: `${LATEST}/quire-windows-x64.zip`,
-  deb: `${LATEST}/quire-linux-amd64.deb`,
-  debArm: `${LATEST}/quire-linux-arm64.deb`,
-  rpm: `${LATEST}/quire-linux-amd64.rpm`,
-  rpmArm: `${LATEST}/quire-linux-arm64.rpm`,
+  linux: `${LATEST}/quire-linux-amd64.tar.gz`,
+  linuxArm: `${LATEST}/quire-linux-arm64.tar.gz`,
 };
 
 export const commands = {
