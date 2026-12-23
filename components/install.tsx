@@ -1,8 +1,8 @@
 "use client";
 
-import { useState, type ReactNode } from "react";
+import type { ReactNode } from "react";
 import { commands, links } from "@/lib/links";
-import { OS_NAMES, useOS, type OS } from "@/lib/os";
+import { chooseOS, OS_NAMES, useChosenOS, useOS, type OS } from "@/lib/os";
 import { Command } from "./command";
 import { panelId, tabId, Tabs } from "./tabs";
 import { ButtonLink, Heading } from "./ui";
@@ -14,9 +14,6 @@ const Note = ({ children }: { children: ReactNode }) => <p className="text-[15px
 const PANELS: Record<OS, ReactNode> = {
   mac: (
     <>
-      <p>The quickest way is one line in Terminal:</p>
-      <Command>{commands.shell}</Command>
-      <H>Or download it</H>
       <ButtonLink href={links.mac}>Download for Mac</ButtonLink>
       <Steps>
         <li>Open the file and drag Quire to Applications.</li>
@@ -25,21 +22,24 @@ const PANELS: Record<OS, ReactNode> = {
           In System Settings, under Privacy &amp; Security, choose <b>Open Anyway</b>. You only do this once.
         </li>
       </Steps>
+      <H>Or in Terminal, without the warning</H>
+      <Command>{commands.shell}</Command>
       <Note>macOS 13 or later, Apple silicon and Intel.</Note>
     </>
   ),
   windows: (
     <>
+      <p>The quickest way is one line in PowerShell, which you can open from the Start menu:</p>
+      <Command>{commands.powershell}</Command>
+      <H>Or download it</H>
       <ButtonLink href={links.windows}>Download for Windows</ButtonLink>
       <Steps>
-        <li>Open the file. It installs for you alone, so it doesn’t ask for an administrator.</li>
+        <li>Open Quire-Setup.exe. It installs for you alone, so it doesn’t ask for an administrator.</li>
         <li>
           Windows may say it protected your PC, because the app isn’t signed by a paid certificate. Choose <b>More info</b>, then <b>Run anyway</b>.
         </li>
-        <li>Quire is in the Start menu from then on.</li>
+        <li>Open Quire from the Start menu.</li>
       </Steps>
-      <H>Or in PowerShell</H>
-      <Command>{commands.powershell}</Command>
       <Note>
         64-bit Windows 10 or 11. Rather not install anything? <a href={links.windowsZip}>Take the zip</a> and run it from any folder.
       </Note>
@@ -47,14 +47,22 @@ const PANELS: Record<OS, ReactNode> = {
   ),
   linux: (
     <>
-      <p>One line in a terminal. It needs no root, and adds Quire to your applications menu.</p>
+      <div className="flex flex-wrap gap-3">
+        <ButtonLink href={links.deb}>Ubuntu, Debian, Mint</ButtonLink>
+        <ButtonLink href={links.rpm}>Fedora</ButtonLink>
+      </div>
+      <Steps>
+        <li>Open the file. Your software app shows Quire.</li>
+        <li>
+          Choose <b>Install</b> and enter your password.
+        </li>
+        <li>Quire is in your applications menu from then on.</li>
+      </Steps>
+      <H>Or in a terminal, on any distribution</H>
       <Command>{commands.shell}</Command>
-      <H>Or download it</H>
-      <ButtonLink href={links.linux}>Download for Linux</ButtonLink>
-      <a href={links.linuxArm} className="underline underline-offset-3">
-        For ARM computers
-      </a>
-      <Note>Ubuntu, Debian, Fedora, Arch and most others. Without WebKitGTK, Quire opens in a browser window.</Note>
+      <Note>
+        For ARM computers, take the <a href={links.debArm}>.deb</a> or the <a href={links.rpmArm}>.rpm</a>. The terminal command needs no password; without WebKitGTK, Quire then opens in a browser window.
+      </Note>
     </>
   ),
 };
@@ -62,13 +70,16 @@ const tabs = (Object.keys(PANELS) as OS[]).map((value) => ({ value, title: OS_NA
 
 export function Install() {
   const detected = useOS();
-  const [picked, setPicked] = useState<OS | null>(null);
-  const os = picked ?? detected ?? "mac";
+  const chosen = useChosenOS();
+  const os = chosen ?? detected ?? "mac";
   return (
-    <section id="install" className="gutter mx-auto grid max-w-[1376px] gap-x-[clamp(24px,5vw,80px)] gap-y-7 py-14 sm:py-24 lg:grid-cols-[1fr_2fr]">
+    <section id="install" className="gutter relative mx-auto grid max-w-[1376px] gap-x-[clamp(24px,5vw,80px)] gap-y-7 py-14 sm:py-24 lg:grid-cols-[1fr_2fr]">
+      {tabs.map((t) => (
+        <span key={t.value} id={t.value} className="absolute top-0" />
+      ))}
       <Heading>Install</Heading>
       <div className="min-w-0">
-        <Tabs id="install" label="Your system" tabs={tabs} value={os} onChange={setPicked} />
+        <Tabs id="install" label="Your system" tabs={tabs} value={os} onChange={chooseOS} />
         <div key={os} id={panelId("install")} role="tabpanel" aria-labelledby={tabId("install", os)} className="grid grid-cols-[minmax(0,1fr)] justify-items-start gap-4 pt-6">
           {PANELS[os]}
         </div>
