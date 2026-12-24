@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import { links } from "@/lib/links";
 
 export function Footer() {
@@ -10,6 +11,7 @@ export function Footer() {
         <a href="#install">Install</a>
         <a href={links.releases}>All downloads</a>
         <a href={links.issues}>Report a problem</a>
+        <Link href="/privacy">Privacy</Link>
       </p>
     </footer>
   );
