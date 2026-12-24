@@ -38,6 +38,9 @@ const PANELS: Record<OS, ReactNode> = {
         <li>
           Windows may say it protected your PC, because the app isn’t signed by a paid certificate. Choose <b>More info</b>, then <b>Run anyway</b>.
         </li>
+        <li>
+          If the message says <b>Smart App Control</b>, Windows 11 won’t run Quire on that computer yet. It allows only apps it already knows or that carry a trusted signature.
+        </li>
         <li>Open Quire from the Start menu.</li>
       </Steps>
       <Note>
